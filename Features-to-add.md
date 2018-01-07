@@ -31,6 +31,8 @@ Pangolin previously supported Android, but that support was broken with the intr
 * The android-cmake toolchain file should be used to cross-compile Pangolin, ensuring that Pangolin's AndroidUtils.cmake still works with build and ADB deployment etc.
 * Create a wiki page documenting the process of installing android's NDK and compiling Pangolin.
 
+***
+
 # Video and IO
 ## Add lz4 video Compression support
 Pangolin supports different image loaders such as jpeg, png and tiff. It also supports some new lossless formats such as zstd.
@@ -56,3 +58,22 @@ Pangolin offers a unified interface for a number of video capture devices on mul
 * Implement pangolin::VideoInterface for the USB3Vision driver
 * Must support 8, 10 and 12 bit grayscale and color
 * Must implement VideoPropertiesInterface for populating meta-information like exposure and capture time.
+
+
+***
+
+# Build
+## Emscripten Port
+### Background
+Pangolin aims to offer a platform independent environment for prototyping with good support on Linux, OSX and Windows, with rusty support on IOS and Android, but the difficulty of distributing native apps limits some applications. Emscipten (https://kripken.github.io/emscripten-site/index.html) is a C++ to Javascript compiler that allows native C++ applications to be deployed on the web, including rich applications that use things like OpenGL.
+
+I would like to enable emscripten as a supported platform for Pangolin, supporting the majority of features. Importantly, interactive 3D rendering, Vars, Plotting, mouse and keyboard input are all critical. Clearly many of the video input libraries will not work from within a Javascript sandbox, but ideally Pangolin should support alternate methods appropriate for the web, such as YouTube streaming, perhaps.
+
+### Tasks
+* Demonstrate that the HelloPangolin example in Pangolin can be cross-compiled with emscripton with their toolchain. The biggest hurdles will be in OpenGL compatibility. Parts of Pangolin that are irrelevent to display can be disabled for this example (e.g. Video, all optional dependencies). The Pangolin OpenGLES defines may be useful, though the standard OpenGL path would be preferred.
+* Enable more of the library such that all examples compile and can run (with the exception of SimpleVideo)
+* Document how to Cross-compile Pangolin with emscripten and incorporate any changes upstream in a clean manner
+* Add support for video input and write a sample web VideoInput driver.
+  * https://kripken.github.io/emscripten-site/docs/porting/connecting_cpp_and_javascript/Interacting-with-code.html describes how a native cross-compiled program can use javascript
+  * https://www.html5rocks.com/en/tutorials/getusermedia/intro is an example of how you can capture video from within javascript.
+
