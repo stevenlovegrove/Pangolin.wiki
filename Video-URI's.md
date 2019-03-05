@@ -31,6 +31,7 @@ Camera input drivers:
 Image filter drivers:
 * `transform:[]`
 * `gain:[]`
+* `debayer:[]`
 
 Combination drivers:
 * `join:[]//`
