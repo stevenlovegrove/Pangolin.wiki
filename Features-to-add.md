@@ -1,24 +1,4 @@
 # Display
-## Use factory idiom for instantiating windows with chosen windowing library
-### Background
-Pangolin supports a number of native windowing libraries for different platforms, sometimes a couple for the same platform. Choosing the window library is currently a compile-time decision and componentization of display code is not complete. To ease the creation and debugging of new windowing libraries, some refactoring would be beneficial, and use of the Factory idiom would allow for a clean interface for choosing at runtime the windowing library. A sensible default for each platform should be available (e.g. X11 on Ubuntu before 17.XX and Wayland after)
-
-### Tasks
-* Create a pangolin::FactoryRegistry for Windowing libraries
-* Automatically register all supported and configured libraries for the compile-time platform
-* Use the factory inside of a common CreateWindowAndBind method (rather than the per-window library version that exists now)
-
-
-## Implement Wayland WindowInterface
-### Background
-Wayland is the default window manager on Ubuntu going forward. It offers better performance and and a simplified API. X11 will be deprecated and exist as a wrapper
-
-### Tasks
-* Implement a subclass of pangolin::WindowInterface for the Wayland display stack
-* Plumb mouse and keyboard input through Pangolin.
-* Demonstrate that all Pangolin examples function as they do with X11
-* Implement windowed and full-screen mode.
-* Make Wayland the default for Ubuntu >= 17.10
 
 ## Update Android Display code path
 ### Background
@@ -34,10 +14,6 @@ Pangolin previously supported Android, but that support was broken with the intr
 ***
 
 # Video and IO
-## Add lz4 video Compression support
-Pangolin supports different image loaders such as jpeg, png and tiff. It also supports some new lossless formats such as zstd.
-* Add lz4 support by optionally linking against the lz4 library in cmake (it should be disabled when not present)
-* use src/image/image_io_zstd.cpp as an idiomatic reference
 
 ## Add Video support for OSX AvFoundation framework, supporting iSight cameras
 ### Background
@@ -63,7 +39,7 @@ Pangolin offers a unified interface for a number of video capture devices on mul
 ***
 
 # Build
-## Emscripten Port
+## Emscripten Port (WIP)
 ### Background
 Pangolin aims to offer a platform independent environment for prototyping with good support on Linux, OSX and Windows, with rusty support on IOS and Android, but the difficulty of distributing native apps limits some applications. Emscipten (https://kripken.github.io/emscripten-site/index.html) is a C++ to Javascript compiler that allows native C++ applications to be deployed on the web, including rich applications that use things like OpenGL.
 
