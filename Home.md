@@ -3,7 +3,7 @@
 * Getting Started
   * [Installation](https://github.com/stevenlovegrove/Pangolin/blob/master/README.md)
 * Pangolin Video
-  * TODO
+  * [Video URI's](https://github.com/stevenlovegrove/Pangolin/wiki/Video-URI's)
 * Pangolin Variables
   * TODO
 * Pangolin Windowing
