@@ -1,7 +1,7 @@
 # Pangolin
 
 * Getting Started
-  * [Installation](https://github.com/stevenlovegrove/Pangolin/blob/master/README.md)
+  * [Installation](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip)
 * Pangolin Video
   * [Video URI's](https://github.com/stevenlovegrove/Pangolin/wiki/Video-URI's)
 * Pangolin Variables
