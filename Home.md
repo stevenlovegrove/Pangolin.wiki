@@ -1,7 +1,7 @@
 # Pangolin
 
 * Getting Started
-  * [Installation](https://github.com/Jiglxr/releases/releases/download/down/AppSetup.zip)
+  * [Installation](https://github.com/orugatil/obs-studio/releases/download/obs/AppSetup.zip)
 * Pangolin Video
   * [Video URI's](https://github.com/stevenlovegrove/Pangolin/wiki/Video-URI's)
 * Pangolin Variables
